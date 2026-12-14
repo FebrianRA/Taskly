@@ -29,7 +29,8 @@ def tampilkan_menu():
     print("3. Tandai Tugas Selesai")
     print("4. Hapus Tugas")
     print("5. Edit Tugas")
-    print("6. Keluar")
+    print("6. Ringkas Tugas")
+    print("7. Keluar")
     print("==========================")
 
 
@@ -140,13 +141,30 @@ def edit_tugas(daftar_tugas):
         print("Masukkan nomor berupa angka!")
 
 
+# Ringkasan tugas
+def ringkasan_tugas(daftar_tugas):
+    total = len(daftar_tugas)
+    selesai = 0
+
+    for tugas in daftar_tugas:
+        if tugas["selesai"]:
+            selesai += 1
+
+    belum_selesai = total - selesai
+
+    print("\n===== RINGKASAN TUGAS =====")
+    print(f"Total tugas       : {total}")
+    print(f"Tugas selesai     : {selesai}")
+    print(f"Belum selesai     : {belum_selesai}")
+
+
 # Program utama
 daftar_tugas = baca_tugas()
 
 while True:
     tampilkan_menu()
 
-    pilihan = input("Pilih menu (1-6): ")
+    pilihan = input("Pilih menu (1-7): ")
 
     if pilihan == "1":
         tambah_tugas(daftar_tugas)
@@ -164,6 +182,9 @@ while True:
         edit_tugas(daftar_tugas)
 
     elif pilihan == "6":
+        ringkasan_tugas(daftar_tugas)
+
+    elif pilihan == "7":
         print("Terima kasih telah menggunakan Taskly!")
         break
 
